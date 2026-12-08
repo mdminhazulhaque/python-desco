@@ -6,16 +6,17 @@ prepaid electricity account API endpoints.
 
 Example:
     >>> from desco import DescoPrepaid
-    >>> client = DescoPrepaid("your_account_number")
-    >>> balance = client.get_balance()
+    >>> client = DescoPrepaid("01XXXXXXXXX", "password")
+    >>> account_id = client.get_accounts()[0]["account_id"]
+    >>> balance = client.get_balance(account_id)
     >>> print(balance)
 """
 
-from .desco import DescoPrepaid
+from .desco import DescoPrepaid, DescoAuthError
 
 # Version will be updated by GitHub Actions during release
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 __author__ = "Md Minhazul Haque"
 __email__ = "mdminhazulhaque@gmail.com"
 
-__all__ = ["DescoPrepaid"]
+__all__ = ["DescoPrepaid", "DescoAuthError"]

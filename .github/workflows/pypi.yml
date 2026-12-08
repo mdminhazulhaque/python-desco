@@ -20,7 +20,7 @@ jobs:
 
       - name: Update version number
         run: |
-          VERSION="1.${{ github.run_number }}.0"
+          VERSION="2.${{ github.run_number }}.0"
           echo "Building version: $VERSION"
           sed -i "s/__version__ = \".*\"/__version__ = \"$VERSION\"/" desco/__init__.py
           cat desco/__init__.py | grep __version__
